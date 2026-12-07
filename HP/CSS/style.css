@@ -1,0 +1,429 @@
+html {
+    /* スムーズにスクロールさせる設定（お好みで） */
+    scroll-behavior: smooth;
+
+    /* ★ここが重要：ヘッダーの高さに合わせて数値を調整してください */
+    /* ヘッダーが狭くなったのであれば、60px〜80pxくらいが目安です */
+    scroll-padding-top: 180px; 
+}
+
+/* --- 1. 背景固定の設定（スマホ対応版） --- */
+/* 背景専用のレイヤーを背面に固定します */
+.fixed-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../../画像/背景/飛燕原画.jpg'); /* 画像パス */
+    background-size: cover;
+    background-position: center;
+    z-index: -1; /* コンテンツの裏側に配置 */
+}
+
+/* --- 2. ヒーローセクション --- */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent; /* 背景は完全に透明 */
+    z-index: 20;
+}
+
+/* ヒーローセクションのオーバーレイ */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+/* ★修正：黒い膜を完全に消す（background-colorを削除） */
+    background-color: transparent; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    color: #227924;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 1);
+}
+
+/* タイトルのスタイル */
+.hero-overlay h1.title {
+    font-family: "Kaisei Decol", serif;
+    font-size: 3em;      /* 大きさはお好みで */
+    line-height: 1.3;    /* 改行した時の行間 */
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+}
+
+/* 文字が画像に埋もれないよう、影だけを少し強めに設定 */
+.hero-overlay h1, .hero-overlay p {
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* メイン、ステージ外、ゲストなど全てのヒーロータイトルに適用 */
+.hero-overlay h1.title, 
+.hero-overlay h1.main-title, 
+.hero-overlay h1.guest-title {
+    /* 最小3rem、推奨8vw、最大6rem という設定 */
+    font-size: clamp(2.5rem, 6vw, 5rem); 
+    font-family: "Kaisei Decol", serif;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    color: white;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    
+    /* 画面に合わせて横幅いっぱいに広がりやすくする */
+    width: 90%;
+    margin: 0 auto 20px;
+
+    /* 1. 絶対に改行させない設定 */
+    white-space: nowrap; 
+
+    /* 3. 親要素からはみ出さないための保険 */
+    display: inline-block;
+    max-width: 100%;
+}
+
+/* スクロールダウンボタン */
+.scroll-down-btn {
+    position: relative;
+    z-index: 21; /* ボタンを最前面へ */
+    pointer-events: auto; /* クリックを確実に許可 */
+    display: inline-block;
+    background-color: #44cabd;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* ★マウスを合わせた時（ホバー時）の状態 */
+.scroll-down-btn:hover {
+    background-color: #ffffff; /* マウスを置いた時の色（少し濃い色など） */
+    color: #35a89d;            /* 文字色を変えたい場合はここも変更 */
+    transform: translateY(-3px); /* おまけ：少し上に浮き上がらせる演出 */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* 影をつけて浮かせる */
+}
+
+/* 画面右下に大きく固定 */
+.countdown-fixed-badge {
+    position: fixed;
+    bottom: 30px;      /* 下から30px（少し浮かせる） */
+    right: 30px;       /* 右から30px */
+    z-index: 9999;
+    
+    /* より鮮やかなグラデーション */
+    background: linear-gradient(135deg, #1d631f 0%, #227924 50%, #c3d825 100%);
+    color: white;
+    padding: 10px 30px; /* 余白を広くして存在感を出す */
+    border-radius: 60px; /* 完全に丸いカプセル型 */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4); /* 影を強くして浮かせる */
+    font-weight: 900;    /* 文字を一番太く */
+    font-size: 1.2rem;   /* 全体の文字サイズをアップ */
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* カウントダウンの数字を巨大にする */
+#countdown-days {
+    font-size: 2.8rem;   /* 数字をかなり大きく */
+    color: #fff;
+    margin: 0 8px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    vertical-align: middle;
+}
+
+/* 「本日開催中」の文字も巨大化 */
+.countdown-display strong, 
+#countdown-status strong {
+    font-size: 1.8rem;
+    color: #fff;
+    display: block;      /* 改行して大きく見せる */
+    margin-top: 6px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* 開催中にキラキラさせるアニメーション */
+@keyframes shine {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.active-flash {
+    display: inline-block;
+    /* アニメーション名を「shine」に統一 */
+    animation: shine 1.5s infinite alternate ease-in-out; 
+}
+
+/* --- 3. 全体設定とコンテンツセクション --- */
+body {
+    /* "Zen Antique Soft" や "Kaisei Decol" から、一般的な読みやすいゴシック体へ変更 */
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.8; /* 行間を少し広げるとさらに読みやすくなります */
+    color: #333;
+    background-color: transparent; 
+}
+
+/* --- 2. コンテンツセクション（文字の背景になる部分） --- */
+.content-section {
+    position: relative;
+    z-index: 10;
+    /* ★ここで「白い膜」を設定します */
+    /* rgbaの最後(0.8)を大きくすると白が濃くなり、小さくすると透明に近づきます */
+    background-color: rgba(255, 255, 255, 0.85); 
+    
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* ヘッダーのスタイル（固定設定） */
+header {
+    position: sticky; /* スクロールに合わせて上部に残る */
+    top: 0;
+    z-index: 1000;
+    background-color: #c3d825;
+    color: #227924;
+    padding: 1px 25px;
+    text-align: center;
+}
+
+/* セクションの装飾（少し透けさせる） */
+section {
+    max-width: 1000px;
+    margin: 0 auto 20px auto;
+    /* content-sectionに色がついていれば、ここは透明でも白でもOK */
+    background-color: white; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 4. タイポグラフィ --- */
+/* メインタイトル (第47回学文祭「飛 燕」) */
+header h1 {
+    text-align: center;
+    font-family: "Kaisei Decol", serif;
+    font-weight: 500; /* Mediumを指定 */
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    /* その他のスタイル */
+}
+
+/* セクションの見出し (📢 開催概要 など) */
+h2 {
+    font-family: "Kaisei Decol", serif;
+    font-weight: 400; /* 通常のKaisei Decol */
+    color: #227924;
+    border-bottom: 3px solid #c3d825;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* サークル紹介などで使っている特殊な見出しはそのまま維持 */
+h3 {
+    font-family: "Train One", system-ui;
+    /* その他のスタイルはそのまま */
+}
+
+/* --- 5. ナビゲーション・テーブル・フッター --- */
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav li { margin: 0 15px; }
+
+nav a {
+    color: #358f94;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+
+    /* 白い枠線をつけて、背景の緑に埋もれないようにする */
+    text-shadow: 
+        0.5px 0.5px 0 #ffffff,
+       -0.5px 0.5px 0 #ffffff,
+        0.5px -0.5px 0 #ffffff,
+       -0.5px -0.5px 0 #ffffff;
+}
+
+.event-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.event-list article {
+    flex: 1 1 calc(33% - 20px);
+    background-color: rgba(255, 250, 240, 0.9);
+    padding: 15px;
+    border-radius: 5px;
+    min-width: 250px;
+}
+
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ddd; padding: 12px; }
+th { background-color: #c3d825; color: white; }
+
+/* タイムテーブル内のリンク設定 */
+#timetable table td a,
+#contact a {
+    text-decoration: none; /* 下線を消す */
+    color: #c3d825;           /* 基本の文字色（お好みで） */
+    font-weight: bold;     /* 太文字を強調 */
+    transition: color 0.3s ease, transform 0.3s ease; /* 変化を滑らかにする */
+    display: inline-block; /* 動き（transform）を有効にするため */
+}
+
+/* 通常時の strong の色を黒に固定せず、<a> に従わせる */
+#timetable table td a strong {
+    color: #148912; 
+    transition: 0.3s;
+}
+
+/* ホバーした時に strong の色を変える */
+#timetable table td a:hover strong {
+    color: #c3d825;
+}
+
+/* マウスを乗せた時に少し浮かせる（親切な演出） */
+#timetable table td a:hover {
+    color: #c3d825;        /* 学祭カラーの緑に変える */
+    transform: translateY(-2px);
+}
+
+#contact a:hover {
+    color: #227924;
+    text-decoration: underline; /* 下線を表示 */
+    text-underline-offset: 4px; /* 下線と文字の距離を少し離すと綺麗です */
+}
+
+/* ジャンプ先の位置を上に80px分あける設定 */
+[id] {
+    scroll-margin-top: 50px; 
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.custom-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #227924; /* 緑色のボタン */
+    color: white;
+    text-decoration: none; /* 下線を消す */
+    border-radius: 5px;    /* 角を丸く */
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.custom-button:hover {
+    background-color: #c3d825; /* ホバー時に色を変える */
+    color: #227924;
+}
+
+/* ボタンを右に寄せるための設定 */
+.button-container {
+    display: flex;
+    justify-content: flex-end; /* 中身を右端（end）に寄せる */
+    margin-top: 20px;         /* ボタンの上に少し隙間を作る */
+}
+
+strong {
+    color: #000; /* 太字をよりはっきりさせる */
+}
+
+.committee-photo {
+        width: 100%;
+        max-width: none;
+}
+
+/* モバイル対応 (レスポンシブデザイン) */
+/* --- スマホ版のタイトルサイズ調整 --- */
+@media (max-width: 600px) {
+    header h1 {
+        font-family: "Kaisei Decol", serif;
+        font-weight: 500;
+        font-size: 1.8em;
+    }
+
+    /* ★ここが重要：メニューを横並びのままスクロール可能にする */
+    nav ul {
+        flex-direction: row;       /* 縦ではなく横並びを維持 */
+        justify-content: flex-start; /* 左詰めに配置 */
+        overflow-x: auto;          /* 横方向にはみ出た分をスクロール可能にする */
+        white-space: nowrap;       /* 文字を改行させない */
+        padding: 2px 0;           /* 上下に少し余白 */
+        -webkit-overflow-scrolling: touch; /* iPhoneでのスクロールを滑らかにする */
+    }
+
+    /* 各メニュー項目の間隔を調整 */
+    nav li {
+        margin: 0 5px;
+        flex-shrink: 0;            /* 項目が潰れないようにする */
+    }
+
+    /* スクロールバーを隠す（見た目をスッキリさせる場合） */
+    nav ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* イベント一覧はスマホでは1列の方が見やすいので維持 */
+    .event-list article {
+        flex: 1 1 100%;
+    }
+
+    .hero-overlay h1 { font-size: 2em; }
+
+    nav a {
+    font-size: 0.85em; /* 文字を少し小さく */
+    padding: 5px 5px;  /* 左右の余白を詰める */
+    }
+    
+    .button-container {
+        justify-content: center; /* スマホでは中央の方が見やすい場合が多いです */
+    }
+
+    #timetable table {
+        font-size: 0.8rem; /* 少し小さくして収まりを良くする */
+    }
+
+    .countdown-fixed-badge {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    #countdown-days {
+        font-size: 2.2rem;
+    }
+}
+/* Event actions remain aligned at the bottom-right of each card. */
+.event-list > article{display:flex;flex-direction:column}
+.event-list > article > .button-container{margin-top:auto;padding-top:20px;justify-content:flex-end;align-items:center;gap:10px}
+.event-list .button-container .custom-button{flex:0 1 auto;text-align:center}
+.event-list .button-container a[href="specialguest.html"]{order:-1}
+.custom-button[data-guest-pending]{background:#e2e7df;color:#7c8779;box-shadow:none}
+.custom-button[data-guest-pending]:hover{background:#d8e0d4;color:#63715f}
+@media(max-width:500px){.event-list .button-container{gap:8px}.event-list .button-container .custom-button{padding:10px 12px;font-size:13px}}
