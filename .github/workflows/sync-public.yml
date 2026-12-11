@@ -31,6 +31,8 @@ jobs:
         id: deploy
         if: steps.sync.outputs.changed == 'true'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          reporting_interval: 1000
       - name: Save public snapshot in GitHub
         if: steps.sync.outputs.changed == 'true'
         run: |

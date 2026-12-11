@@ -1,5 +1,6 @@
 """GitHub Actions: fetch and verify approved files, then prepare Pages artifact."""
 import hashlib,json,os,re,shutil
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path,PurePosixPath
 from urllib.request import Request,urlopen
 from urllib.parse import urlencode
@@ -26,15 +27,20 @@ for name,info in listing.items():
     total+=info['size']
 if total>250*1024*1024:raise ValueError('Export too large')
 out.mkdir(exist_ok=True)
-downloads=0
-for name,info in listing.items():
+def prepare_file(item):
+    name,info=item
+    downloaded=0
     old=root/name
     data=old.read_bytes() if old.is_file() else None
     if data is None or hashlib.sha256(data).hexdigest()!=info['sha256']:
-        data=get('/api/public-export/file?'+urlencode({'name':name,'version':version}));downloads+=1
+        data=get('/api/public-export/file?'+urlencode({'name':name,'version':version}));downloaded=1
     if len(data)!=info['size'] or hashlib.sha256(data).hexdigest()!=info['sha256']:raise ValueError('Export changed; refusing partial publication')
     if name.endswith('.html') and b'noindex' not in data:raise ValueError('Missing search exclusion')
     dest=out/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+    return downloaded
+# Bound simultaneous requests; any failed verification prevents publication.
+with ThreadPoolExecutor(max_workers=4) as pool:
+    downloads=sum(pool.map(prepare_file,listing.items()))
 # Only modify tracked public content after every download has been verified.
 old_names=previous.get('files',[])
 if not old_names:
