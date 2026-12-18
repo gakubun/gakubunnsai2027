@@ -1,0 +1,2 @@
+
+.circle-swipe-controls{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:3;background:#fffE;border-radius:24px;padding:3px 9px;color:#17482e}.circle-swipe-controls button{border:0;background:transparent;font-size:27px;cursor:pointer;padding:0 8px;color:inherit}.circle-slider:focus-visible{outline:3px solid #176649;outline-offset:3px}
