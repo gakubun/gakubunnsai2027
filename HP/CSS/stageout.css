@@ -319,9 +319,10 @@ section {
 }
 
 /* マウスを乗せた時に動きを止める（お好みで） */
-.slider:hover .slider-inner {
-    animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+.slider:hover .slider-inner { animation-play-state: paused; }
 }
+.slider.is-touch-paused .slider-inner { animation-play-state: paused; }
 
 /* --- モバイル対応 --- */
 /* PC向けのスタイル：画面幅が1024px以上のときに適用 */
