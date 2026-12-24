@@ -1,10 +1,11 @@
 {
-  "version": "6020491416d4ca3c44f59a9c4ced3fbc0b2a400ea008e8e1864e778f7dca280b",
+  "version": "cd6e568f995dad1a9e8a51f56d3f9e20bb9cc05b4bddc46d56d8f7ec66f8d42f",
   "files": [
     ".nojekyll",
     "404.html",
     "HP/CSS/circles-carousel.css",
     "HP/CSS/circles.css",
+    "HP/CSS/contact-layout.css",
     "HP/CSS/shops-6497a2faf191.css",
     "HP/CSS/shops.css",
     "HP/CSS/stage.css",
